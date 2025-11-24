@@ -1,0 +1,26 @@
+{
+  "command": "clear the screen",
+  "description": "Clear all 1024 bytes of display RAM to black",
+  "i2c_sequence": [
+    {
+      "control": "0x00",
+      "data": ["0x20", "0x00"],
+      "description": "Set horizontal addressing mode"
+    },
+    {
+      "control": "0x00",
+      "data": ["0x21", "0x00", "0x7F"],
+      "description": "Set column range 0-127"
+    },
+    {
+      "control": "0x00",
+      "data": ["0x22", "0x00", "0x07"],
+      "description": "Set page range 0-7"
+    },
+    {
+      "control": "0x40",
+      "data": ["FILL:0x00:1024"],
+      "description": "Write 1024 zero bytes to clear all pixels"
+    }
+  ]
+}

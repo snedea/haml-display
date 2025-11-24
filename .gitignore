@@ -1,0 +1,17 @@
+# Build artifacts
+build/
+*.o
+*.a
+
+# Editor files
+*.swp
+*.swo
+*~
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# llama.cpp (external dependency)
+llama.cpp/

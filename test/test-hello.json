@@ -1,0 +1,27 @@
+{
+  "command": "show HELLO on display",
+  "description": "Display the word HELLO using 5x7 font bitmaps",
+  "i2c_sequence": [
+    {
+      "control": "0x00",
+      "data": ["0xB0"],
+      "description": "Set page 0 (top row)"
+    },
+    {
+      "control": "0x00",
+      "data": ["0x00", "0x10"],
+      "description": "Set column 0"
+    },
+    {
+      "control": "0x40",
+      "data": [
+        "0x7F", "0x08", "0x08", "0x08", "0x7F", "0x00",
+        "0x7F", "0x49", "0x49", "0x49", "0x41", "0x00",
+        "0x7F", "0x40", "0x40", "0x40", "0x40", "0x00",
+        "0x7F", "0x40", "0x40", "0x40", "0x40", "0x00",
+        "0x3E", "0x41", "0x41", "0x41", "0x3E", "0x00"
+      ],
+      "description": "Write bitmap data for H-E-L-L-O"
+    }
+  ]
+}

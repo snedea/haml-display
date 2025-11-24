@@ -1,0 +1,144 @@
+{
+  "version": "haml-shim-v1",
+  "device": {
+    "name": "ssd1306",
+    "bus": "i2c",
+    "address_hex": "0x3C"
+  },
+  "framebuffer": {
+    "width": 128,
+    "height": 64,
+    "memory_bytes": 1024,
+    "page_size_bytes": 128
+  },
+  "protocol": {
+    "init_sequence": [
+      {
+        "type": "command",
+        "bytes": ["0x00", "0xAE"],
+        "description": "Display OFF"
+      },
+      {
+        "type": "command",
+        "bytes": ["0x00", "0xD5", "0x80"],
+        "description": "Set display clock divide ratio/oscillator frequency"
+      },
+      {
+        "type": "command",
+        "bytes": ["0x00", "0xA8", "0x3F"],
+        "description": "Set multiplex ratio (1 to 64)"
+      },
+      {
+        "type": "command",
+        "bytes": ["0x00", "0xD3", "0x00"],
+        "description": "Set display offset"
+      },
+      {
+        "type": "command",
+        "bytes": ["0x00", "0x40"],
+        "description": "Set start line address"
+      },
+      {
+        "type": "command",
+        "bytes": ["0x00", "0x8D", "0x14"],
+        "description": "Enable charge pump regulator"
+      },
+      {
+        "type": "command",
+        "bytes": ["0x00", "0x20", "0x00"],
+        "description": "Set memory addressing mode (horizontal)"
+      },
+      {
+        "type": "command",
+        "bytes": ["0x00", "0xA1"],
+        "description": "Set segment re-map (column 127 mapped to SEG0)"
+      },
+      {
+        "type": "command",
+        "bytes": ["0x00", "0xC8"],
+        "description": "Set COM output scan direction (remapped)"
+      },
+      {
+        "type": "command",
+        "bytes": ["0x00", "0xDA", "0x12"],
+        "description": "Set COM pins hardware configuration"
+      },
+      {
+        "type": "command",
+        "bytes": ["0x00", "0x81", "0xCF"],
+        "description": "Set contrast control"
+      },
+      {
+        "type": "command",
+        "bytes": ["0x00", "0xD9", "0xF1"],
+        "description": "Set pre-charge period"
+      },
+      {
+        "type": "command",
+        "bytes": ["0x00", "0xDB", "0x40"],
+        "description": "Set VCOMH deselect level"
+      },
+      {
+        "type": "command",
+        "bytes": ["0x00", "0xA4"],
+        "description": "Entire display ON (resume to RAM content display)"
+      },
+      {
+        "type": "command",
+        "bytes": ["0x00", "0xA6"],
+        "description": "Set normal display (not inverted)"
+      },
+      {
+        "type": "command",
+        "bytes": ["0x00", "0xAF"],
+        "description": "Display ON"
+      }
+    ],
+    "frame_ops": [
+      {
+        "op_name": "CLEAR",
+        "description": "Clear entire display (fill with black)",
+        "input_fields": [],
+        "rendering_strategy": "FILL_FRAMEBUFFER"
+      },
+      {
+        "op_name": "FILL",
+        "description": "Fill N bytes with specified value",
+        "input_fields": [
+          {
+            "name": "value",
+            "type": "uint8",
+            "min": 0,
+            "max": 255,
+            "description": "Byte value to fill (0x00=black, 0xFF=white)"
+          },
+          {
+            "name": "count",
+            "type": "int",
+            "min": 1,
+            "max": 1024,
+            "description": "Number of bytes to write"
+          }
+        ],
+        "rendering_strategy": "BULK_WRITE"
+      }
+    ]
+  },
+  "runtime_interface": {
+    "language": "c",
+    "header_name": "haml_display.h",
+    "function_prefix": "haml_display_",
+    "entrypoints": [
+      {
+        "name": "init",
+        "description": "Initialize the SSD1306 display",
+        "maps_to": "protocol.init_sequence"
+      },
+      {
+        "name": "apply_frame",
+        "description": "Apply frame operations from JSON",
+        "input_json_schema_name": "HamlFrame"
+      }
+    ]
+  }
+}
